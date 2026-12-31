@@ -20,8 +20,8 @@ export default function LayerExplorer() {
             style={{ "--i": i } as React.CSSProperties}
             aria-pressed={active === i}
             onClick={() => setActive(i)}
-            onMouseEnter={() => setActive(i)}
           >
+            <i className="plate-face" aria-hidden="true" />
             <span>{l.name}</span>
           </button>
         ))}

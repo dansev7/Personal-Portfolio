@@ -26,7 +26,11 @@ const personJsonLd = {
   jobTitle: "Full-Stack Engineer",
   url: site.url,
   email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Addis Ababa",
+    addressCountry: "ET",
+  },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Gondar" },
   sameAs: [site.links.github, site.links.linkedin],
 };
@@ -42,7 +46,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Header />
       <main id="top">
         <section className="hero">
@@ -67,14 +74,16 @@ export default function Home() {
                 your <span className="gradient-text">business runs on.</span>
               </h1>
               <p className="hero-lede only-hiring">
-                React, ASP.NET Core, Node.js and PostgreSQL. I build internet banking at Commercial Bank of
-                Ethiopia, and I am the sole developer of a hospital information system with 2,782 automated
+                React, ASP.NET Core, Node.js and PostgreSQL. I build internet
+                banking at Commercial Bank of Ethiopia, and I am the sole
+                developer of a hospital information system with 2,782 automated
                 backend tests.
               </p>
               <p className="hero-lede only-client">
-                Booking and payment sites, stock and sales systems, admin dashboards and mobile apps. I have
-                delivered for a medical center, a paint business and an event decorator, from the database to
-                the screen your staff use.
+                Booking and payment sites, stock and sales systems, admin
+                dashboards and mobile apps. I have delivered for a medical
+                center, a paint business and an event decorator, from the
+                database to the screen your staff use.
               </p>
               <div className="hero-buttons">
                 <a className="button primary" href="#work">
@@ -90,7 +99,13 @@ export default function Home() {
               </div>
               <div className="hero-meta">
                 <div className="avatar-wrap">
-                  <Image src="/daniel-ayele.jpg" alt="Daniel Ayele" width={84} height={84} priority />
+                  <Image
+                    src="/daniel-ayele.jpg"
+                    alt="Daniel Ayele"
+                    width={84}
+                    height={84}
+                    priority
+                  />
                 </div>
                 <div>
                   <strong>Daniel Ayele</strong>
@@ -106,7 +121,9 @@ export default function Home() {
             <span>
               SCROLL TO EXPLORE <span className="scroll-arrow">↓</span>
             </span>
-            <span className="hero-bottom-right">SELECTED WORK · 2023 TO PRESENT</span>
+            <span className="hero-bottom-right">
+              SELECTED WORK · 2023 TO PRESENT
+            </span>
           </div>
         </section>
 
@@ -159,8 +176,9 @@ export default function Home() {
                 </h2>
               </div>
               <p>
-                Four systems, each with something you can check: a live site, public code, or a written case
-                study where the code belongs to the client.
+                Four systems, each with something you can check: a live site,
+                public code, or a written case study where the code belongs to
+                the client.
               </p>
             </div>
             <Work />
@@ -187,8 +205,9 @@ export default function Home() {
                 </span>
               </h2>
               <p className="approach-intro">
-                I use coding agents to move faster on large systems. The system design, the technical
-                judgment and the accountability stay with me.
+                I use coding agents to move faster on large systems. The system
+                design, the technical judgment and the accountability stay with
+                me.
               </p>
             </div>
             <div className="method-list">
@@ -202,8 +221,9 @@ export default function Home() {
                 </div>
               ))}
               <div className="method-note">
-                <Sparkles size={16} /> The Dr. Admikew site was written entirely by hand. EthioHIMS and Go
-                Delivery were built with Claude as a coding agent, and their commit histories show it.
+                <Sparkles size={16} /> The Dr. Admikew site was written entirely
+                by hand. EthioHIMS and Go Delivery were built with Claude as a
+                coding agent, and their commit histories show it.
               </div>
             </div>
           </div>
@@ -218,7 +238,10 @@ export default function Home() {
                 <br />
                 to <span className="muted-heading">working product.</span>
               </h2>
-              <p>End-to-end delivery for teams that need software they can depend on.</p>
+              <p>
+                End-to-end delivery for teams that need software they can depend
+                on.
+              </p>
             </div>
             <div className="service-grid">
               {services.map(([t, d], i) => {
@@ -286,41 +309,87 @@ export default function Home() {
         <section className="contact-section" id="contact">
           <div className="contact-glow" />
           <div className="container contact-inner">
-            <Eyebrow>NEXT STEP</Eyebrow>
-            <h2 className="only-hiring">
-              Hiring a full-stack
-              <br />
-              <span className="gradient-text">engineer?</span>
-            </h2>
-            <h2 className="only-client">
-              Have a system
-              <br />
-              that needs <span className="gradient-text">building?</span>
-            </h2>
-            <p className="only-hiring">
-              I am open to remote full-stack roles. Email is the fastest way to reach me, and I can walk you
-              through any of the systems above.
-            </p>
-            <p className="only-client">
-              Tell me what the system needs to do and who will use it. I will reply with questions or a plan.
-            </p>
-            <div className="contact-actions">
-              <a className="button primary" href={`mailto:${site.email}`}>
-                <Mail size={17} /> {site.email}
-              </a>
-              <CopyEmail email={site.email} />
+            <div>
+              <Eyebrow>NEXT STEP</Eyebrow>
+              <h2 className="only-hiring">
+                Hiring a full-stack
+                <br />
+                <span className="gradient-text">engineer?</span>
+              </h2>
+              <h2 className="only-client">
+                Have a system
+                <br />
+                that needs <span className="gradient-text">building?</span>
+              </h2>
+              <p className="only-hiring">
+                I am open to remote full-stack roles. Email is the fastest way
+                to reach me, and I can walk you through any of the systems
+                above.
+              </p>
+              <p className="only-client">
+                Tell me what the system needs to do and who will use it. I will
+                reply with questions or a plan.
+              </p>
+              <div className="contact-actions">
+                <a className="button primary" href={`mailto:${site.email}`}>
+                  <Mail size={17} /> {site.email}
+                </a>
+                <CopyEmail email={site.email} />
+              </div>
+              <div className="socials">
+                <a href={site.links.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn <ArrowUpRight size={13} />
+                </a>
+                <a href={site.links.github} target="_blank" rel="noreferrer">
+                  GitHub <ArrowUpRight size={13} />
+                </a>
+                <a href={site.links.telegram} target="_blank" rel="noreferrer">
+                  Telegram <ArrowUpRight size={13} />
+                </a>
+              </div>
             </div>
-            <div className="socials">
-              <a href={site.links.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn <ArrowUpRight size={13} />
-              </a>
-              <a href={site.links.github} target="_blank" rel="noreferrer">
-                GitHub <ArrowUpRight size={13} />
-              </a>
-              <a href={site.links.telegram} target="_blank" rel="noreferrer">
-                Telegram <ArrowUpRight size={13} />
-              </a>
-            </div>
+            <aside className="contact-card" aria-label="Contact details">
+              <div className="contact-who">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/daniel-ayele.jpg"
+                  alt=""
+                  width={60}
+                  height={60}
+                  loading="lazy"
+                />
+                <div>
+                  <b>{site.name}</b>
+                  <span>
+                    <i className="status-dot" /> Full-stack engineer
+                  </span>
+                </div>
+              </div>
+              <dl className="contact-facts">
+                <div>
+                  <dt>Based in</dt>
+                  <dd>Addis Ababa, Ethiopia</dd>
+                </div>
+                <div>
+                  <dt>Time zone</dt>
+                  <dd>East Africa Time, UTC+3</dd>
+                </div>
+                <div>
+                  <dt>Open to</dt>
+                  <dd className="only-hiring">Remote full-stack roles</dd>
+                  <dd className="only-client">
+                    Web applications, clinic and hospital software, payment
+                    integration and mobile apps
+                  </dd>
+                </div>
+                <div>
+                  <dt>Works with</dt>
+                  <dd>
+                    React, Next.js, ASP.NET Core, Node.js, PostgreSQL, Flutter
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </section>
       </main>
