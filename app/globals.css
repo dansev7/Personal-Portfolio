@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/noto-sans-ethiopic/index.css";
+
+@theme {
+  --color-chalk: #f3f6f2;
+  --color-sheet: #fbfcfa;
+  --color-ink: #0f2a2e;
+  --color-slate: #4a5f62;
+  --color-rule: #c4cfca;
+  --color-teal: #0a6b65;
+  --color-saffron: #e8a90c;
+  --font-sans: "Archivo Variable", "Noto Sans Ethiopic Variable", system-ui, sans-serif;
+  --font-fidel: "Noto Sans Ethiopic Variable", "Archivo Variable", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+}
+
+/* Display type: Archivo's width axis, set wide and heavy. */
+.display {
+  font-variation-settings: "wdth" 112;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.heading {
+  font-variation-settings: "wdth" 108;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+
+.narrow {
+  font-variation-settings: "wdth" 88;
+}
+
+.fidel {
+  font-family: var(--font-fidel);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+/* A register row: a ruled line above, content beneath it. */
+.row {
+  border-top: 1px solid var(--color-rule);
+}
+
+.row-strong {
+  border-top: 2px solid var(--color-ink);
+}
+
+.link {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-saffron);
+  text-decoration-thickness: 3px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  font-weight: 650;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-sheet);
+}
+
+.btn:hover {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn-quiet:hover {
+  background: var(--color-saffron);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.work-row:hover .work-name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-saffron);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 5px;
+}

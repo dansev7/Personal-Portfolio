@@ -1,12 +1,30 @@
-# React + Vite
+# Daniel Ayele: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The site at <https://daniel-ayele.vercel.app>. Next.js, TypeScript and Tailwind CSS, rendered as static pages.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open <http://localhost:3000>.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Change the content
+
+All text lives in [`lib/content.ts`](lib/content.ts): the headline, projects and case studies, experience, skills and services. Pages read from that file, so no page needs editing to change wording.
+
+Every claim on the site is backed by a repository, a live link or a stated fact. Keep it that way: add no numbers, clients or testimonials that cannot be checked.
+
+## Add a case study
+
+1. Add a project to `projects` in `lib/content.ts` with a new `slug`.
+2. Put its screenshot in `public/work/` and set `image` with the real width and height.
+3. The page appears at `/work/<slug>` and in the sitemap.
+
+## Still to add
+
+- A résumé PDF at `public/daniel-ayele-resume.pdf`, with a link in the hero.
+- Screenshots for EthioHIMS and Tibeb Kids, using demo data only.
+- Client testimonials, once clients have given them in writing.
