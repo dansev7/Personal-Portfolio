@@ -1,14 +1,23 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
-  education,
-  experience,
-  otherWork,
-  projects,
-  services,
-  site,
-  skills,
-} from "@/lib/content";
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Database,
+  Mail,
+  MapPin,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
+import CopyEmail from "@/components/CopyEmail";
+import Header from "@/components/Header";
+import LayerExplorer from "@/components/LayerExplorer";
+import ModeSwitch from "@/components/ModeSwitch";
+import Work from "@/components/Work";
+import { experiences, method, services, site } from "@/lib/content";
+
+const serviceIcons = [Code2, ShieldCheck, Database, Smartphone];
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -18,233 +27,315 @@ const personJsonLd = {
   url: site.url,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Gondar" },
   sameAs: [site.links.github, site.links.linkedin],
 };
 
-function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h2 id={id} className="heading text-3xl sm:text-4xl">
-      {children}
-    </h2>
+    <div className="eyebrow">
+      <span className="eyebrow-line" /> {children}
+    </div>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <Header />
+      <main id="top">
+        <section className="hero">
+          <div className="hero-grid" />
+          <div className="container hero-inner">
+            <div className="hero-copy">
+              <ModeSwitch />
+              <div className="eyebrow">
+                <span className="eyebrow-line" /> FULL-STACK ENGINEER
+                <span className="eyebrow-location">
+                  <MapPin size={13} /> ADDIS ABABA, ETHIOPIA
+                </span>
+              </div>
+              <h1 className="only-hiring">
+                I ship whole systems,
+                <br />
+                from <span className="gradient-text">schema to screen.</span>
+              </h1>
+              <h1 className="only-client">
+                I build the software
+                <br />
+                your <span className="gradient-text">business runs on.</span>
+              </h1>
+              <p className="hero-lede only-hiring">
+                React, ASP.NET Core, Node.js and PostgreSQL. I build internet banking at Commercial Bank of
+                Ethiopia, and I am the sole developer of a hospital information system with 2,782 automated
+                backend tests.
+              </p>
+              <p className="hero-lede only-client">
+                Booking and payment sites, stock and sales systems, admin dashboards and mobile apps. I have
+                delivered for a medical center, a paint business and an event decorator, from the database to
+                the screen your staff use.
+              </p>
+              <div className="hero-buttons">
+                <a className="button primary" href="#work">
+                  <span className="only-hiring">See the evidence</span>
+                  <span className="only-client">See what I have delivered</span>
+                  <ArrowUpRight size={17} />
+                </a>
+                <a className="button secondary" href="#contact">
+                  <span className="only-hiring">Get in touch</span>
+                  <span className="only-client">Tell me what you need</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+              <div className="hero-meta">
+                <div className="avatar-wrap">
+                  <Image src="/daniel-ayele.jpg" alt="Daniel Ayele" width={84} height={84} priority />
+                </div>
+                <div>
+                  <strong>Daniel Ayele</strong>
+                  <span>Full-stack engineer · Addis Ababa (UTC+3)</span>
+                </div>
+                <div className="hero-divider" />
+                <span className="meta-note">Open to remote roles.</span>
+              </div>
+            </div>
+            <LayerExplorer />
+          </div>
+          <div className="hero-bottom container">
+            <span>
+              SCROLL TO EXPLORE <span className="scroll-arrow">↓</span>
+            </span>
+            <span className="hero-bottom-right">SELECTED WORK · 2023 TO PRESENT</span>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pt-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <p lang="am" className="fidel text-teal text-6xl sm:text-8xl">
-              {site.nameFidel}
+        <section className="stats container" aria-label="Verified numbers">
+          <div className="stat">
+            <strong>2,782</strong>
+            <span>
+              Automated backend tests
+              <br />
+              in the hospital system
+            </span>
+          </div>
+          <div className="stat">
+            <strong>
+              500K<span>+</span>
+            </strong>
+            <span>
+              Customers on the internet
+              <br />
+              banking system I co-developed
+            </span>
+          </div>
+          <div className="stat">
+            <strong>03</strong>
+            <span>
+              Languages on a live
+              <br />
+              clinic website
+            </span>
+          </div>
+          <div className="stat">
+            <strong>06</strong>
+            <span>
+              Apps connected to
+              <br />
+              one delivery API
+            </span>
+          </div>
+        </section>
+
+        <section className="section work-section" id="work">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <Eyebrow>SELECTED WORK / 01 TO 04</Eyebrow>
+                <h2>
+                  Built with purpose.
+                  <br />
+                  <span className="muted-heading">Backed by evidence.</span>
+                </h2>
+              </div>
+              <p>
+                Four systems, each with something you can check: a live site, public code, or a written case
+                study where the code belongs to the client.
+              </p>
+            </div>
+            <Work />
+            <div className="work-foot">
+              <span>ALSO BUILT</span>
+              <span>JOTUN PAINT STOCK SYSTEM · FEVEVENTDECOR · LIFEOS</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section approach-section" id="approach">
+          <div className="container approach-grid">
+            <div>
+              <Eyebrow>HOW I WORK / 02</Eyebrow>
+              <h2>
+                AI is part of
+                <br />
+                the process.
+                <br />
+                <span className="muted-heading">
+                  Engineering is
+                  <br />
+                  still the job.
+                </span>
+              </h2>
+              <p className="approach-intro">
+                I use coding agents to move faster on large systems. The system design, the technical
+                judgment and the accountability stay with me.
+              </p>
+            </div>
+            <div className="method-list">
+              {method.map(([n, t, d]) => (
+                <div className="method" key={n}>
+                  <span>{n}</span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
+                </div>
+              ))}
+              <div className="method-note">
+                <Sparkles size={16} /> The Dr. Admikew site was written entirely by hand. EthioHIMS and Go
+                Delivery were built with Claude as a coding agent, and their commit histories show it.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section services-section only-client" id="services">
+          <div className="container">
+            <Eyebrow>WHAT I CAN BUILD / 03</Eyebrow>
+            <div className="services-heading">
+              <h2>
+                From business problem
+                <br />
+                to <span className="muted-heading">working product.</span>
+              </h2>
+              <p>End-to-end delivery for teams that need software they can depend on.</p>
+            </div>
+            <div className="service-grid">
+              {services.map(([t, d], i) => {
+                const Icon = serviceIcons[i];
+                return (
+                  <div className="service" key={t}>
+                    <span className="service-icon">
+                      <Icon size={21} />
+                    </span>
+                    <span className="service-number">0{i + 1}</span>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="section experience-section" id="experience">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <Eyebrow>CAREER</Eyebrow>
+                <h2>
+                  Experience that
+                  <br />
+                  <span className="muted-heading">ships software.</span>
+                </h2>
+              </div>
+              <p>Roles where engineering meets real operational needs.</p>
+            </div>
+            <div className="timeline">
+              {experiences.map((e, i) => (
+                <article className="experience" key={e.company}>
+                  <div className="experience-date">{e.date}</div>
+                  <div className="timeline-dot" />
+                  <div className="experience-main">
+                    <div className="experience-title">
+                      <div>
+                        <h3>{e.role}</h3>
+                        <b>{e.company}</b>
+                      </div>
+                      <span>0{i + 1}</span>
+                    </div>
+                    <ul>
+                      {e.items.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="education">
+              <span>EDUCATION</span>
+              <div>
+                <b>B.Sc. in Computer Science</b>
+                <small>University of Gondar · 2024</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="contact-glow" />
+          <div className="container contact-inner">
+            <Eyebrow>NEXT STEP</Eyebrow>
+            <h2 className="only-hiring">
+              Hiring a full-stack
+              <br />
+              <span className="gradient-text">engineer?</span>
+            </h2>
+            <h2 className="only-client">
+              Have a system
+              <br />
+              that needs <span className="gradient-text">building?</span>
+            </h2>
+            <p className="only-hiring">
+              I am open to remote full-stack roles. Email is the fastest way to reach me, and I can walk you
+              through any of the systems above.
             </p>
-            <h1 className="display mt-8 text-4xl sm:text-6xl">{site.headline}</h1>
-            <p className="measure mt-7 text-lg text-slate sm:text-xl">{site.intro}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="#work" className="btn">
-                See the work
-              </Link>
-              <a href={`mailto:${site.email}`} className="btn btn-quiet">
-                Email Daniel
+            <p className="only-client">
+              Tell me what the system needs to do and who will use it. I will reply with questions or a plan.
+            </p>
+            <div className="contact-actions">
+              <a className="button primary" href={`mailto:${site.email}`}>
+                <Mail size={17} /> {site.email}
+              </a>
+              <CopyEmail email={site.email} />
+            </div>
+            <div className="socials">
+              <a href={site.links.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight size={13} />
+              </a>
+              <a href={site.links.github} target="_blank" rel="noreferrer">
+                GitHub <ArrowUpRight size={13} />
+              </a>
+              <a href={site.links.telegram} target="_blank" rel="noreferrer">
+                Telegram <ArrowUpRight size={13} />
               </a>
             </div>
           </div>
-
-          <aside className="lg:col-span-4">
-            <Image
-              src="/daniel-ayele.jpg"
-              alt="Portrait of Daniel Ayele"
-              width={1193}
-              height={1600}
-              priority
-              sizes="(min-width: 1024px) 360px, 60vw"
-              className="aspect-[4/5] w-full max-w-xs border-b-8 border-saffron object-cover object-top"
-            />
-            <dl className="mt-6 max-w-xs text-[0.95rem]">
-              <div className="row py-2.5">
-                <dt className="text-slate">Now</dt>
-                <dd className="font-medium">Full-Stack Engineer, Commercial Bank of Ethiopia</dd>
-              </div>
-              <div className="row py-2.5">
-                <dt className="text-slate">Based in</dt>
-                <dd className="font-medium">{site.location}</dd>
-              </div>
-              <div className="row py-2.5">
-                <dt className="text-slate">Degree</dt>
-                <dd className="font-medium">
-                  {education.degree}, {education.school}, {education.year}
-                </dd>
-              </div>
-              <div className="row py-2.5">
-                <dt className="text-slate">Open to</dt>
-                <dd className="font-medium">Remote roles and freelance contracts</dd>
-              </div>
-            </dl>
-          </aside>
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="container">
+          <a className="brand" href="#top">
+            <span className="brand-mark">DA</span>
+            <span>
+              Daniel Ayele<span className="brand-sub">FULL-STACK ENGINEER</span>
+            </span>
+          </a>
+          <span>Daniel Ayele · Addis Ababa, Ethiopia</span>
+          <a href="#top">BACK TO TOP ↑</a>
         </div>
-      </section>
-
-      <section aria-labelledby="work" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <SectionTitle id="work">Selected work</SectionTitle>
-        <p className="measure mt-3 text-slate">
-          Four systems, each with what you can check for yourself: a live site, public
-          code, or a written case study where the code is private.
-        </p>
-        <ul className="row-strong mt-8">
-          {projects.map((p) => (
-            <li key={p.slug} className="row first:border-t-0">
-              <Link
-                href={`/work/${p.slug}`}
-                className="work-row grid gap-x-8 gap-y-3 py-7 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-4">
-                  <h3 className="work-name heading text-2xl sm:text-[1.7rem]">{p.name}</h3>
-                  <p className="mt-1 text-slate">{p.kind}</p>
-                </div>
-                <p className="lg:col-span-5">{p.oneLine}</p>
-                <div className="text-[0.95rem] lg:col-span-3">
-                  <p className="font-semibold text-teal">{p.proof.join(", ")}</p>
-                  <p className="narrow mt-1 text-slate">{p.stack.join(", ")}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="heading mt-14 text-xl">Also built</h3>
-        <ul className="mt-4">
-          {otherWork.map((w) => (
-            <li key={w.name} className="row grid gap-x-8 gap-y-1 py-4 lg:grid-cols-12">
-              <p className="font-semibold lg:col-span-4">{w.name}</p>
-              <p className="lg:col-span-6">{w.what}</p>
-              <p className="text-slate lg:col-span-2 lg:text-right">{w.when}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="approach" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="grid gap-8 bg-ink px-6 py-10 text-sheet sm:px-10 lg:grid-cols-12">
-          <h2 id="approach" className="heading text-3xl lg:col-span-4">
-            How I work
-          </h2>
-          <div className="space-y-4 lg:col-span-8">
-            <p>
-              I start from the people who will use the system and the records they have to
-              keep, then design the data model before any screen. The server owns every rule
-              about money and permissions, and the apps only show it.
-            </p>
-            <p>
-              On large systems I work with an AI coding agent. I write the specification,
-              direct the work, and merge what passes review and tests. Each case study says
-              how that project was built, and the commit history shows it.
-            </p>
-            <p>
-              I write down what is unfinished. A known-issues list is part of every project
-              I hand over.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="experience" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <SectionTitle id="experience">Experience</SectionTitle>
-        <ol className="row-strong mt-8">
-          {experience.map((job) => (
-            <li key={job.org} className="row grid gap-x-8 gap-y-2 py-7 first:border-t-0 lg:grid-cols-12">
-              <p className="text-slate lg:col-span-3">{job.period}</p>
-              <div className="lg:col-span-9">
-                <h3 className="heading text-xl">{job.title}</h3>
-                <p className="mt-0.5 font-medium">
-                  {job.org}, {job.place}
-                </p>
-                <ul className="measure mt-3 list-disc space-y-1.5 pl-5">
-                  {job.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-          <li className="row grid gap-x-8 gap-y-2 py-7 lg:grid-cols-12">
-            <p className="text-slate lg:col-span-3">{education.year}</p>
-            <div className="lg:col-span-9">
-              <h3 className="heading text-xl">{education.degree}</h3>
-              <p className="mt-0.5 font-medium">{education.school}</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="skills" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <SectionTitle id="skills">Skills, and where to see them</SectionTitle>
-        <p className="mt-8 hidden gap-x-8 pb-3 text-[0.95rem] text-slate lg:grid lg:grid-cols-12" aria-hidden="true">
-          <span className="lg:col-span-2">Area</span>
-          <span className="lg:col-span-6">What I use</span>
-          <span className="lg:col-span-4">Seen in</span>
-        </p>
-        <dl className="row-strong mt-8 lg:mt-0">
-          {skills.map((s) => (
-            <div key={s.area} className="row grid gap-x-8 gap-y-1 py-4 first:border-t-0 lg:grid-cols-12">
-              <dt className="font-semibold lg:col-span-2">{s.area}</dt>
-              <dd className="lg:col-span-6">{s.items}</dd>
-              <dd className="text-slate lg:col-span-4">
-                <span className="lg:hidden">Seen in </span>
-                {s.seenIn}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section aria-labelledby="services" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <SectionTitle id="services">What you can hire me for</SectionTitle>
-        <ul className="row-strong mt-8 grid sm:grid-cols-2">
-          {services.map((s, i) => (
-            <li
-              key={s.name}
-              className={`row py-6 sm:pr-10 ${i < 2 ? "sm:border-t-0" : ""} ${i === 0 ? "border-t-0" : ""}`}
-            >
-              <h3 className="heading text-xl">{s.name}</h3>
-              <p className="measure mt-2 text-slate">{s.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="contact" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="border-l-8 border-saffron pl-6 sm:pl-10">
-          <h2 id="contact" className="display text-4xl sm:text-5xl">
-            Tell me what you need built.
-          </h2>
-          <p className="measure mt-5 text-lg text-slate">
-            Email is the fastest way to reach me. Say what the system has to do and who will
-            use it, and I will reply with questions or a plan.
-          </p>
-          <p className="mt-7">
-            <a href={`mailto:${site.email}`} className="heading link break-all text-xl sm:text-3xl">
-              {site.email}
-            </a>
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
-            <li>
-              <a className="link" href={site.links.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a className="link" href={site.links.github}>GitHub</a>
-            </li>
-            <li>
-              <a className="link" href={site.links.telegram}>Telegram</a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </footer>
     </>
   );
 }
