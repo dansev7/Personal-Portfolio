@@ -342,17 +342,18 @@ export const experience = [
     place: "Addis Ababa",
     period: "December 2025 to present",
     points: [
-      "Build internal banking software across frontend and backend with Next.js and ASP.NET.",
+      "Co-developed the bank's in-house Internet Banking system from scratch: ASP.NET Core backend, Next.js web client and Flutter mobile app with multi-factor authentication. It serves 500K+ customers and has processed ETB 1.2 trillion in transactions.",
       "Built a soft-token mobile application in Flutter together with its full backend.",
     ],
   },
   {
     title: "Freelance developer",
-    org: "Dr. Admikew Medical Center, JOTUN Paint, FevEventDecor",
+    org: "Dr. Admikew Medical Center, EthioTech Leaders, JOTUN Paint, FevEventDecor",
     place: "Remote",
     period: "Since April 2025",
     points: [
       "Built and maintain a trilingual clinic website with booking, Chapa payment and an admin panel.",
+      "Built a Django multi-site generator for EthioTech Leaders that turns form input into complete websites.",
       "Built a stock and sales system for a paint business and a marketing site for an event decorator.",
     ],
   },
@@ -362,6 +363,7 @@ export const experience = [
     place: "Addis Ababa",
     period: "July 2023 to March 2024",
     points: [
+      "Built the backend of the National ID card print portal in Node.js, Express and PostgreSQL, with Chapa payment, EthioPost delivery sync and order tracking.",
       "Built the Events page and shipped interface updates for the official National ID website.",
       "Worked in agile sprints with senior engineers on identity management problems.",
     ],
@@ -382,7 +384,7 @@ export const skills = [
   },
   {
     area: "Backend",
-    items: "ASP.NET Core and EF Core, Node.js and Express, REST APIs, JWT sign-in",
+    items: "ASP.NET Core and EF Core, Node.js and Express, Django, REST APIs, JWT sign-in",
     seenIn: "EthioHIMS, Go Delivery, Dr. Admikew",
   },
   {
