@@ -15,9 +15,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#090b12" };
 
+// Runs before first paint so a visitor who chose the light theme never sees a dark flash.
+const themeScript = `try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body data-mode="hiring">{children}</body>
     </html>
   );

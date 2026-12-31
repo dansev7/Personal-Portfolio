@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   ["#work", "Work"],
@@ -46,6 +47,7 @@ export default function Header() {
           <span className="availability">
             <i /> Open to remote roles
           </span>
+          <ThemeToggle />
           <a className="nav-cta" href="#contact">
             Let&rsquo;s talk <ArrowUpRight size={15} />
           </a>
