@@ -124,7 +124,7 @@ export default function Home() {
                 </a>
               </div>
               <a className="resume-link" href={site.resume} download>
-                <Download size={15} /> Download résumé (PDF)
+                <Download size={15} /> Download resume (PDF)
               </a>
               <div className="hero-meta">
                 <div className="avatar-wrap">
@@ -455,7 +455,7 @@ export default function Home() {
                 </a>
                 <CopyEmail email={site.email} />
                 <a className="button secondary" href={site.resume} download>
-                  <Download size={16} /> Résumé
+                  <Download size={16} /> Resume
                 </a>
               </div>
               <div className="socials">

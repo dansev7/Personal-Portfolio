@@ -56,7 +56,7 @@ export default function Header() {
             download
             onClick={() => setOpen(false)}
           >
-            Download résumé
+            Download resume
           </a>
         </nav>
         <div className="nav-actions">
@@ -65,7 +65,7 @@ export default function Header() {
           </span>
           <ThemeToggle />
           <a className="nav-resume" href={site.resume} download>
-            <Download size={14} /> Résumé
+            <Download size={14} /> Resume
           </a>
           <a className="nav-cta" href="#contact">
             Let&rsquo;s talk <ArrowUpRight size={15} />
