@@ -19,7 +19,9 @@ export default function ThemeToggle() {
         const root = document.documentElement;
         const next = root.dataset.theme === "light" ? "dark" : "light";
         root.dataset.theme = next;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BAR[next]);
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", BAR[next]);
         try {
           localStorage.setItem(KEY, next);
         } catch {}

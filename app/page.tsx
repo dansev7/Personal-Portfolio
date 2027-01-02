@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Code2,
   Database,
+  Download,
   Mail,
   MapPin,
   ShieldCheck,
@@ -14,8 +15,19 @@ import CopyEmail from "@/components/CopyEmail";
 import Header from "@/components/Header";
 import LayerExplorer from "@/components/LayerExplorer";
 import ModeSwitch from "@/components/ModeSwitch";
+import Reveal from "@/components/Reveal";
 import Work from "@/components/Work";
-import { experiences, method, services, site } from "@/lib/content";
+import {
+  about,
+  aiNote,
+  credibility,
+  experiences,
+  expertise,
+  process,
+  remote,
+  services,
+  site,
+} from "@/lib/content";
 
 const serviceIcons = [Code2, ShieldCheck, Database, Smartphone];
 
@@ -23,7 +35,18 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: "Full-Stack Software Engineer",
+  image: `${site.url}/daniel-ayele.jpg`,
+  worksFor: { "@type": "Organization", name: "Commercial Bank of Ethiopia" },
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "ASP.NET Core",
+    "Node.js",
+    "PostgreSQL",
+    "Flutter",
+  ],
   url: site.url,
   email: `mailto:${site.email}`,
   address: {
@@ -51,6 +74,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Header />
+      <Reveal />
       <main id="top">
         <section className="hero">
           <div className="hero-grid" />
@@ -63,15 +87,17 @@ export default function Home() {
                   <MapPin size={13} /> ADDIS ABABA, ETHIOPIA
                 </span>
               </div>
-              <h1 className="only-hiring">
-                I ship whole systems,
-                <br />
-                from <span className="gradient-text">schema to screen.</span>
-              </h1>
-              <h1 className="only-client">
-                I build the software
-                <br />
-                your <span className="gradient-text">business runs on.</span>
+              <h1>
+                <span className="only-hiring">
+                  I ship whole systems,
+                  <br />
+                  from <span className="gradient-text">schema to screen.</span>
+                </span>
+                <span className="only-client">
+                  I build the software
+                  <br />
+                  your <span className="gradient-text">business runs on.</span>
+                </span>
               </h1>
               <p className="hero-lede only-hiring">
                 React, ASP.NET Core, Node.js and PostgreSQL. I build internet
@@ -87,16 +113,19 @@ export default function Home() {
               </p>
               <div className="hero-buttons">
                 <a className="button primary" href="#work">
-                  <span className="only-hiring">See the evidence</span>
+                  <span className="only-hiring">View my work</span>
                   <span className="only-client">See what I have delivered</span>
                   <ArrowUpRight size={17} />
                 </a>
                 <a className="button secondary" href="#contact">
-                  <span className="only-hiring">Get in touch</span>
+                  <span className="only-hiring">Contact me</span>
                   <span className="only-client">Tell me what you need</span>
                   <ArrowRight size={16} />
                 </a>
               </div>
+              <a className="resume-link" href={site.resume} download>
+                <Download size={15} /> Download résumé (PDF)
+              </a>
               <div className="hero-meta">
                 <div className="avatar-wrap">
                   <Image
@@ -127,7 +156,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="stats container" aria-label="Verified numbers">
+        <section
+          className="cred container reveal"
+          aria-label="Where I have worked"
+        >
+          <p className="cred-label">Systems built for</p>
+          <ul>
+            {credibility.map(([name, what]) => (
+              <li key={name}>
+                <b>{name}</b>
+                <span>{what}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          className="stats container reveal"
+          aria-label="Verified numbers"
+        >
           <div className="stat">
             <strong>2,782</strong>
             <span>
@@ -165,10 +212,10 @@ export default function Home() {
         </section>
 
         <section className="section work-section" id="work">
-          <div className="container">
+          <div className="container reveal">
             <div className="section-heading">
               <div>
-                <Eyebrow>SELECTED WORK / 01 TO 04</Eyebrow>
+                <Eyebrow>SELECTED WORK</Eyebrow>
                 <h2>
                   Built with purpose.
                   <br />
@@ -176,7 +223,7 @@ export default function Home() {
                 </h2>
               </div>
               <p>
-                Four systems, each with something you can check: a live site,
+                Five systems, each with something you can check: a live site,
                 public code, or a written case study where the code belongs to
                 the client.
               </p>
@@ -184,54 +231,90 @@ export default function Home() {
             <Work />
             <div className="work-foot">
               <span>ALSO BUILT</span>
-              <span>JOTUN PAINT STOCK SYSTEM · FEVEVENTDECOR · LIFEOS</span>
+              <span>
+                FEVEVENTDECOR SITE · ETHIOTECH LEADERS SITE GENERATOR · LIFEOS
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section expertise-section" id="expertise">
+          <div className="container reveal">
+            <div className="section-heading">
+              <div>
+                <Eyebrow>EXPERTISE</Eyebrow>
+                <h2>
+                  Tools I use,
+                  <br />
+                  <span className="muted-heading">and where I used them.</span>
+                </h2>
+              </div>
+              <p>
+                No skill bars. The first line in each area is what I have used
+                on production or client systems. The second is what I have used
+                on smaller projects.
+              </p>
+            </div>
+            <div className="expertise-grid">
+              {expertise.map((g) => (
+                <div className="expertise" key={g.area}>
+                  <h3>{g.area}</h3>
+                  <ul className="core">
+                    {g.core.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  {g.also.length > 0 && (
+                    <p className="also">Also: {g.also.join(", ")}</p>
+                  )}
+                  <p className="where">{g.where}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="section approach-section" id="approach">
-          <div className="container approach-grid">
+          <div className="container approach-grid reveal">
             <div>
-              <Eyebrow>HOW I WORK / 02</Eyebrow>
+              <Eyebrow>HOW I WORK</Eyebrow>
               <h2>
-                AI is part of
-                <br />
-                the process.
+                From the problem
                 <br />
                 <span className="muted-heading">
-                  Engineering is
+                  to software
                   <br />
-                  still the job.
+                  that stays up.
                 </span>
               </h2>
               <p className="approach-intro">
-                I use coding agents to move faster on large systems. The system
-                design, the technical judgment and the accountability stay with
-                me.
+                Six steps, the same on a clinic website and a hospital system.
+                Coding agents speed up the fourth. The design, the review and
+                the accountability stay with me.
               </p>
             </div>
             <div className="method-list">
-              {method.map(([n, t, d]) => (
-                <div className="method" key={n}>
-                  <span>{n}</span>
-                  <div>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                  </div>
-                </div>
-              ))}
+              <ol>
+                {process.map(([t, d], i) => (
+                  <li className="method" key={t}>
+                    <span>0{i + 1}</span>
+                    <div>
+                      <h3>{t}</h3>
+                      <p>{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
               <div className="method-note">
-                <Sparkles size={16} /> The Dr. Admikew site was written entirely
-                by hand. EthioHIMS and Go Delivery were built with Claude as a
-                coding agent, and their commit histories show it.
+                <Sparkles size={16} /> {aiNote}
               </div>
             </div>
           </div>
         </section>
 
         <section className="section services-section only-client" id="services">
-          <div className="container">
-            <Eyebrow>WHAT I CAN BUILD / 03</Eyebrow>
+          <div className="container reveal">
+            <Eyebrow>WHAT I CAN BUILD</Eyebrow>
             <div className="services-heading">
               <h2>
                 From business problem
@@ -262,7 +345,7 @@ export default function Home() {
         </section>
 
         <section className="section experience-section" id="experience">
-          <div className="container">
+          <div className="container reveal">
             <div className="section-heading">
               <div>
                 <Eyebrow>CAREER</Eyebrow>
@@ -306,9 +389,45 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section about-section" id="about">
+          <div className="container about-grid reveal">
+            <div className="about-photo">
+              <Image
+                src="/daniel-ayele.jpg"
+                alt="Daniel Ayele"
+                width={1193}
+                height={1600}
+                sizes="(min-width: 900px) 300px, 60vw"
+              />
+            </div>
+            <div className="about-copy">
+              <Eyebrow>ABOUT</Eyebrow>
+              <h2>
+                Engineer in Addis Ababa.
+                <br />
+                <span className="muted-heading">Open to teams anywhere.</span>
+              </h2>
+              {about.map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+            </div>
+            <dl
+              className="contact-facts remote-facts"
+              aria-label="Working remotely"
+            >
+              {remote.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         <section className="contact-section" id="contact">
           <div className="contact-glow" />
-          <div className="container contact-inner">
+          <div className="container contact-inner reveal">
             <div>
               <Eyebrow>NEXT STEP</Eyebrow>
               <h2 className="only-hiring">
@@ -335,6 +454,9 @@ export default function Home() {
                   <Mail size={17} /> {site.email}
                 </a>
                 <CopyEmail email={site.email} />
+                <a className="button secondary" href={site.resume} download>
+                  <Download size={16} /> Résumé
+                </a>
               </div>
               <div className="socials">
                 <a href={site.links.linkedin} target="_blank" rel="noreferrer">
@@ -350,14 +472,7 @@ export default function Home() {
             </div>
             <aside className="contact-card" aria-label="Contact details">
               <div className="contact-who">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/daniel-ayele.jpg"
-                  alt=""
-                  width={60}
-                  height={60}
-                  loading="lazy"
-                />
+                <Image src="/daniel-ayele.jpg" alt="" width={60} height={60} />
                 <div>
                   <b>{site.name}</b>
                   <span>

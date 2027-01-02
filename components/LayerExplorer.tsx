@@ -27,13 +27,17 @@ export default function LayerExplorer() {
         ))}
       </div>
       <div className="layer-info" aria-live="polite">
-        <h3>{layer.name}</h3>
+        <h2>{layer.name}</h2>
         <b>{layer.tech}</b>
         <p>{layer.proof}</p>
       </div>
       <div className="layer-tabs" role="group" aria-label="Layers">
         {layers.map((l, i) => (
-          <button key={l.name} aria-pressed={active === i} onClick={() => setActive(i)}>
+          <button
+            key={l.name}
+            aria-pressed={active === i}
+            onClick={() => setActive(i)}
+          >
             {l.name}
           </button>
         ))}

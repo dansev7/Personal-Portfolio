@@ -33,10 +33,16 @@ export default function ModeSwitch() {
     <div className="mode-switch">
       <span>I AM HERE TO</span>
       <div role="group" aria-label="Choose what you are here for">
-        <button aria-pressed={mode === "hiring"} onClick={() => choose("hiring")}>
+        <button
+          aria-pressed={mode === "hiring"}
+          onClick={() => choose("hiring")}
+        >
           Hire an engineer
         </button>
-        <button aria-pressed={mode === "client"} onClick={() => choose("client")}>
+        <button
+          aria-pressed={mode === "client"}
+          onClick={() => choose("client")}
+        >
           Get something built
         </button>
       </div>

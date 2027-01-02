@@ -2,13 +2,24 @@
 
 import { useState } from "react";
 
-const desks = ["Registration", "Triage", "Consultation", "Laboratory", "Radiology", "Pharmacy", "Cashier"];
+const desks = [
+  "Registration",
+  "Triage",
+  "Consultation",
+  "Laboratory",
+  "Radiology",
+  "Pharmacy",
+  "Cashier",
+];
 
 export function PatientJourney() {
   return (
     <div className="demo">
       <p className="demo-cap">One patient record, seven desks</p>
-      <ol className="journey" aria-label="A patient record moving through hospital departments">
+      <ol
+        className="journey"
+        aria-label="A patient record moving through hospital departments"
+      >
         {desks.map((d, i) => (
           <li key={d} style={{ "--n": i } as React.CSSProperties}>
             {d}
@@ -21,9 +32,24 @@ export function PatientJourney() {
 
 // Wording taken from the clinic site's own translation files.
 const words = {
-  en: { label: "English", slogan: "Your Health, Your Way", nav: ["Services", "Doctors", "Special Offers"], book: "Book Appointment" },
-  am: { label: "አማርኛ", slogan: "ጤናዎ ለስኬቶ", nav: ["አገልግሎቶች", "ሐኪሞች", "ልዩ ቅናሾች"], book: "ቀጠሮ ያስይዙ" },
-  so: { label: "Soomaali", slogan: "Caafimaadkaaga Habkaaga", nav: ["Adeegyada", "Dhakhaatiirta", "Dalabyo Gaar ah"], book: "Ballan Qabso" },
+  en: {
+    label: "English",
+    slogan: "Your Health, Your Way",
+    nav: ["Services", "Doctors", "Special Offers"],
+    book: "Book Appointment",
+  },
+  am: {
+    label: "አማርኛ",
+    slogan: "ጤናዎ ለስኬቶ",
+    nav: ["አገልግሎቶች", "ሐኪሞች", "ልዩ ቅናሾች"],
+    book: "ቀጠሮ ያስይዙ",
+  },
+  so: {
+    label: "Soomaali",
+    slogan: "Caafimaadkaaga Habkaaga",
+    nav: ["Adeegyada", "Dhakhaatiirta", "Dalabyo Gaar ah"],
+    book: "Ballan Qabso",
+  },
 };
 type Lang = keyof typeof words;
 
@@ -50,7 +76,14 @@ export function LanguageDemo() {
   );
 }
 
-const apps = ["Website", "Customer app", "Rider app", "Restaurant dashboard", "Office dashboard", "API"];
+const apps = [
+  "Website",
+  "Customer app",
+  "Rider app",
+  "Restaurant dashboard",
+  "Office dashboard",
+  "API",
+];
 
 export function SixApps() {
   return (
@@ -72,7 +105,13 @@ const cards: [string, string][] = [
   ["A", "the letter A"],
   ["7", "the number seven"],
 ];
-const pace = ["in every session", "a little less often", "less often", "rarely", "very rarely, because it is nearly learned"];
+const pace = [
+  "in every session",
+  "a little less often",
+  "less often",
+  "rarely",
+  "very rarely, because it is nearly learned",
+];
 
 // The review rule Tibeb Kids uses: a right answer moves a card up one box,
 // a wrong answer sends it back to the first.
@@ -119,6 +158,35 @@ export function LeitnerDemo() {
         </button>
         <button onClick={wrong}>Got it wrong</button>
       </div>
+    </div>
+  );
+}
+
+const movements: [string, string][] = [
+  ["Purchase", "adds stock"],
+  ["Stock in", "adds stock"],
+  ["Sale", "removes stock"],
+  ["Stock out", "removes stock"],
+];
+
+// JOTUN Paint: the four kinds of stock movement the system records.
+// An illustration of the data model, not a screenshot.
+export function StockMovements() {
+  return (
+    <div className="demo">
+      <p className="demo-cap">Every stock movement is one transaction</p>
+      <ul className="movements">
+        {movements.map(([name, effect]) => (
+          <li key={name}>
+            <b>{name}</b>
+            <span>{effect}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="lang-nav">
+        Each one is pending, then completed or cancelled. Stock changes when it
+        is completed.
+      </p>
     </div>
   );
 }

@@ -19,7 +19,11 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <button className="button secondary" onClick={copy} aria-live="polite">
       {state === "copied" ? <Check size={16} /> : <Copy size={16} />}
-      {state === "copied" ? "Copied" : state === "blocked" ? email : "Copy email"}
+      {state === "copied"
+        ? "Copied"
+        : state === "blocked"
+          ? email
+          : "Copy email"}
     </button>
   );
 }
